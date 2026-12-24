@@ -11,8 +11,8 @@
 
 | Status | Count | Items |
 |---|---:|---|
-| **PASS** (verified against live local stack & repo) | **16** | #1, #3, #4, #5, #6, #7, #8, #9, #10, #11, #12, #13, #14, #15, #16, #18 |
-| **NOT VERIFIED** (requires external hosting / GitHub / Gemini / Chrome approval) | **4** | #2 *(external deployed URL; local `/mcp` PASS)*, #17 *(external production deploy; local web+api PASS)*, #19 *(public GitHub repo; secret scan PASS with 0 hits)*, #20 *(live hosting SLA through 31 Jan 2027)* |
+| **PASS** (verified against live local stack & public GitHub repo) | **17** | #1, #3, #4, #5, #6, #7, #8, #9, #10, #11, #12, #13, #14, #15, #16, #18, #19 |
+| **NOT VERIFIED** (requires external hosting auth) | **3** | #2 *(external deployed URL; local `/mcp` PASS)*, #17 *(external production deploy; local web+api PASS)*, #20 *(live hosting SLA through 31 Jan 2027)* |
 | **FAIL** | **0** | *(2 real issues caught during audit were fixed & re-verified before sign-off — see Section 3)* |
 
 ---
@@ -39,7 +39,7 @@
 | 16 | Run the complete evaluation suite | **PASS** *(fallback mode disclosed)* | Fresh post-fix run (`cmy1yr15p00gaufm4g4d0zfa0`, [EVAL_REPORT.md](docs/EVAL_REPORT.md)): **40 / 40 passed (100%)**, `0` diet/allergen/budget violations, `100%` ETA/confirmation/injection, avg `2.83` tool calls, avg `129.9 ms`, `$0.000000` cost (`deterministic_fallback` mode because `GEMINI_API_KEY` is not set). |
 | 17 | Verify production frontend and backend | **NOT VERIFIED** *(local **PASS**)* | External Vercel & Render URLs do not exist yet. Locally: **13 / 13 Next.js SSR routes** returned `HTTP 200`, `localhost:4000/health` returned `ok` (`120` restaurants / `3,000` dishes / `8` MCP tools). Visual Chrome check timed out waiting for user's "Allow remote debugging?" dialog. |
 | 18 | Check all documentation and environment configuration | **PASS** | Verified [README.md](README.md), [ARCHITECTURE.md](ARCHITECTURE.md), [docs/MCP_CLIENT_CONFIG.md](docs/MCP_CLIENT_CONFIG.md), [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md), [render.yaml](render.yaml), [vercel.json](vercel.json), baseline SQL migration [migration.sql](packages/database/prisma/migrations/20261225000000_init/migration.sql), and fixed `.env.example` `CORS_ORIGINS` mismatch. |
-| 19 | Confirm repository is public and contains no committed secrets | **NOT VERIFIED** *(secrets **PASS**)* | **No `git remote` is configured** (`gh` CLI is not installed), so public GitHub visibility is NOT VERIFIED. Tracked-file secret scan: **`0` hits**; only `.env.example` is tracked (`.env` and `.pglite-data` are gitignored). |
+| 19 | Confirm repository is public and contains no committed secrets | **PASS** | Published at `https://github.com/prathameshshinde0195-bot/twiggy-genie` (`visibility: public`, `private: false`, `created_at: 2026-12-24T21:05:44Z`, unauthenticated incognito `GET 200`). Full Git history secret scan: **`0` hits**; `.env` never committed. |
 | 20 | Confirm deployment remains configured for availability through 31 January 2027 | **NOT VERIFIED** | Deployment blueprints ([render.yaml](render.yaml), [vercel.json](vercel.json), [DEPLOYMENT.md](docs/DEPLOYMENT.md)) are complete and explicitly document the 31 Jan 2027 requirement, but actual cloud uptime cannot be verified without provisioned Neon/Render/Vercel accounts. |
 
 ---
@@ -56,7 +56,7 @@
 
 | Deliverable | Current Value |
 |---|---|
-| GitHub Repository URL | **UNRESOLVED** (no `git remote` / `gh` CLI auth locally) |
+| GitHub Repository URL | **`https://github.com/prathameshshinde0195-bot/twiggy-genie`** (`public`, created `2026-12-24T21:05:44Z`, `main` pushed) |
 | Live Frontend URL (Vercel) | **UNRESOLVED** (awaiting Vercel deploy) — local: `http://localhost:3000` |
 | Live Backend API URL (Render) | **UNRESOLVED** (awaiting Render + Neon deploy) — local: `http://localhost:4000` |
 | Live MCP Endpoint URL | **UNRESOLVED** (awaiting Render deploy) — local: `http://localhost:4000/mcp` |
