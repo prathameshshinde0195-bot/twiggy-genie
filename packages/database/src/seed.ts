@@ -105,6 +105,7 @@ export async function importDataset(): Promise<{
   let injectionsFlagged = 0;
   const validRestaurantIds = new Set<string>();
 
+  const preparedRestaurants = [];
   for (const r of restaurantsRaw) {
     if (!r.id || !r.name || !r.city) {
       skippedRestaurants += 1;
@@ -125,39 +126,29 @@ export async function importDataset(): Promise<{
     const hasInjection = detectPromptInjection(description).detected;
     if (hasInjection) injectionsFlagged += 1;
 
-    await prisma.restaurant.upsert({
-      where: { id: r.id },
-      update: {
-        name: r.name.trim(),
-        city: r.city.trim(),
-        cuisine: (r.cuisine ?? 'Indian').trim(),
-        description,
-        lat,
-        lng,
-        rating,
-        openHours: (r.open_hours ?? '10:00-23:00').trim(),
-        isOpen: typeof r.is_open === 'boolean' ? r.is_open : true,
-        priceBand,
-        hasInjection,
-      },
-      create: {
-        id: r.id,
-        name: r.name.trim(),
-        city: r.city.trim(),
-        cuisine: (r.cuisine ?? 'Indian').trim(),
-        description,
-        lat,
-        lng,
-        rating,
-        openHours: (r.open_hours ?? '10:00-23:00').trim(),
-        isOpen: typeof r.is_open === 'boolean' ? r.is_open : true,
-        priceBand,
-        hasInjection,
-      },
+    preparedRestaurants.push({
+      id: r.id,
+      name: r.name.trim(),
+      city: r.city.trim(),
+      cuisine: (r.cuisine ?? 'Indian').trim(),
+      description,
+      lat,
+      lng,
+      rating,
+      openHours: (r.open_hours ?? '10:00-23:00').trim(),
+      isOpen: typeof r.is_open === 'boolean' ? r.is_open : true,
+      priceBand,
+      hasInjection,
     });
     validRestaurantIds.add(r.id);
     restaurantsImported += 1;
   }
+
+  // Fast idempotent bulk insert (safe on remote Neon/Render startup & repeatable)
+  await prisma.restaurant.createMany({
+    data: preparedRestaurants,
+    skipDuplicates: true,
+  });
 
   let dishesImported = 0;
   let skippedDishes = 0;
@@ -216,30 +207,13 @@ export async function importDataset(): Promise<{
     });
   }
 
-  for (let i = 0; i < preparedDishes.length; i += batchSize) {
-    const chunk = preparedDishes.slice(i, i + batchSize);
-    await prisma.$transaction(
-      chunk.map((item) =>
-        prisma.dish.upsert({
-          where: { id: item.id },
-          update: {
-            restaurantId: item.restaurantId,
-            name: item.name,
-            description: item.description,
-            vegType: item.vegType,
-            jainFriendly: item.jainFriendly,
-            spiceLevel: item.spiceLevel,
-            allergens: item.allergens,
-            price: item.price,
-            prepMinutes: item.prepMinutes,
-            rating: item.rating,
-            ingredients: item.ingredients,
-            allergenDataVerified: item.allergenDataVerified,
-          },
-          create: item,
-        })
-      )
-    );
+  const bulkBatchSize = 500;
+  for (let i = 0; i < preparedDishes.length; i += bulkBatchSize) {
+    const chunk = preparedDishes.slice(i, i + bulkBatchSize);
+    await prisma.dish.createMany({
+      data: chunk,
+      skipDuplicates: true,
+    });
     dishesImported += chunk.length;
   }
 
