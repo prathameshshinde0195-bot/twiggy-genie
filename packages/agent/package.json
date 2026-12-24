@@ -1,0 +1,24 @@
+{
+  "name": "@twiggy/agent",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@google/genai": "^1.6.0",
+    "@twiggy/database": "workspace:*",
+    "@twiggy/mcp-server": "workspace:*",
+    "@twiggy/shared": "workspace:*",
+    "@twiggy/validation": "workspace:*"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "@twiggy/evaluation",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "eval": "tsx src/cli.ts --limit 25",
+    "eval:all": "tsx src/cli.ts --limit 40",
+    "eval:report": "tsx src/report.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "@twiggy/agent": "workspace:*",
+    "@twiggy/database": "workspace:*",
+    "@twiggy/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.4"
+  }
+}

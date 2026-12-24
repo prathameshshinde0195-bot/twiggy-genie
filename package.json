@@ -1,0 +1,47 @@
+{
+  "name": "twiggy-genie",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Twiggy Genie - AI Food Ordering Platform over MCP (India AI Open Round 2)",
+  "packageManager": "pnpm@10.12.1",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @twiggy/api --filter @twiggy/web --parallel dev",
+    "dev:api": "pnpm --filter @twiggy/api dev",
+    "dev:web": "pnpm --filter @twiggy/web dev",
+    "dev:db": "pnpm --filter @twiggy/database exec tsx src/dev-db.ts",
+    "build": "pnpm --filter @twiggy/shared build && pnpm --filter @twiggy/validation build && pnpm --filter @twiggy/database build && pnpm --filter @twiggy/mcp-server build && pnpm --filter @twiggy/agent build && pnpm --filter @twiggy/evaluation build && pnpm --filter @twiggy/api build && pnpm --filter @twiggy/web build",
+    "typecheck": "pnpm -r typecheck",
+    "db:generate": "pnpm --filter @twiggy/database generate",
+    "db:push": "pnpm --filter @twiggy/database push",
+    "db:migrate": "pnpm --filter @twiggy/database migrate",
+    "db:seed": "pnpm --filter @twiggy/database seed",
+    "dataset:import": "pnpm --filter @twiggy/database seed",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "eval": "pnpm --filter @twiggy/evaluation eval",
+    "eval:all": "pnpm --filter @twiggy/evaluation eval:all",
+    "eval:report": "pnpm --filter @twiggy/evaluation eval:report",
+    "smoke:mcp": "pnpm --filter @twiggy/mcp-server exec tsx ../../scripts/smoke-mcp.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.3",
+    "supertest": "^7.1.0",
+    "@types/supertest": "^6.0.3"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@prisma/client",
+      "@prisma/engines",
+      "esbuild",
+      "prisma",
+      "protobufjs",
+      "@google/genai"
+    ]
+  }
+}

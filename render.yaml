@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: twiggy-genie-api
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: corepack enable && pnpm install --frozen-lockfile=false && pnpm --filter @twiggy/shared build && pnpm --filter @twiggy/validation build && pnpm --filter @twiggy/database build && pnpm --filter @twiggy/mcp-server build && pnpm --filter @twiggy/agent build && pnpm --filter @twiggy/api build
+    startCommand: pnpm --filter @twiggy/database push --accept-data-loss && pnpm --filter @twiggy/database seed && pnpm --filter @twiggy/api start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: CORS_ORIGINS
+        sync: false
+      - key: ORDER_STEP_INTERVAL_MS
+        value: 20000
