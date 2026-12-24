@@ -5,7 +5,7 @@ services:
     plan: free
     region: singapore
     buildCommand: corepack enable && pnpm install --frozen-lockfile=false && pnpm --filter @twiggy/shared build && pnpm --filter @twiggy/validation build && pnpm --filter @twiggy/database build && pnpm --filter @twiggy/mcp-server build && pnpm --filter @twiggy/agent build && pnpm --filter @twiggy/api build
-    startCommand: pnpm --filter @twiggy/database push --accept-data-loss && pnpm --filter @twiggy/database seed && pnpm --filter @twiggy/api start
+    startCommand: pnpm --filter @twiggy/database migrate && pnpm --filter @twiggy/database seed && pnpm --filter @twiggy/api start
     healthCheckPath: /health
     envVars:
       - key: NODE_ENV

@@ -701,7 +701,7 @@ export async function searchDishes(
   for (const d of rows) {
     if (results.length >= (params.limit ?? 30)) break;
     const mapped = mapDishSafety(d, safetyProfile, d.restaurant.name);
-    if (params.applyProfile !== false && !mapped.safe) continue;
+    if ((params.applyProfile !== false || (params.excludeAllergens && params.excludeAllergens.length > 0)) && !mapped.safe) continue;
     let coords = coordsMap.get(d.restaurant.city);
     if (!coords) {
       coords = getDeliveryCoords(userCtx, d.restaurant.city);
