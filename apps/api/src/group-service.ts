@@ -217,7 +217,7 @@ export async function addGroupOrderItem(
         data: { restaurantId: dish.restaurantId },
       });
     }
-  });
+  }, { maxWait: 10_000, timeout: 25_000 });
 
   return getGroupOrderByCode(code, userId);
 }
@@ -358,7 +358,7 @@ export async function placeGroupOrder(
     });
 
     return { groupCode: group.code, order };
-  });
+  }, { maxWait: 10_000, timeout: 25_000 });
 }
 
 function formatGroupOrder(group: any) {

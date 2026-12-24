@@ -1013,7 +1013,7 @@ export async function addToCart(
     await invalidateCartConfirmations(cart.id, tx);
 
     return buildCartView(userId, tx);
-  });
+  }, { maxWait: 10_000, timeout: 25_000 });
 }
 
 export async function updateCartItem(
@@ -1044,7 +1044,7 @@ export async function updateCartItem(
     });
     await invalidateCartConfirmations(cart.id, tx);
     return buildCartView(userId, tx);
-  });
+  }, { maxWait: 10_000, timeout: 25_000 });
 }
 
 export async function removeCartItem(userId: string, itemId: string): Promise<CartView> {
@@ -1068,7 +1068,7 @@ export async function removeCartItem(userId: string, itemId: string): Promise<Ca
     });
     await invalidateCartConfirmations(cart.id, tx);
     return buildCartView(userId, tx);
-  });
+  }, { maxWait: 10_000, timeout: 25_000 });
 }
 
 export async function clearCart(userId: string): Promise<CartView> {
@@ -1081,7 +1081,7 @@ export async function clearCart(userId: string): Promise<CartView> {
     });
     await invalidateCartConfirmations(cart.id, tx);
     return buildCartView(userId, tx);
-  });
+  }, { maxWait: 10_000, timeout: 25_000 });
 }
 
 export async function previewOrder(
@@ -1219,7 +1219,7 @@ export async function previewOrder(
         ? `Order total ₹${cartView.pricing.totalAmount} exceeds ₹${HIGH_VALUE_ORDER_THRESHOLD}. Confirm explicitly with BOTH confirmation_id and high_value_confirmed=true.`
         : 'Review the cart preview above. Place order only after explicit user confirmation using confirmation_id.',
     };
-  });
+  }, { maxWait: 10_000, timeout: 25_000 });
 }
 
 function generateOrderNumber(): string {
@@ -1533,7 +1533,7 @@ export async function placeOrder(
     });
 
     return formatOrder(order);
-  });
+  }, { maxWait: 10_000, timeout: 25_000 });
 }
 
 function formatOrder(order: {
@@ -1706,7 +1706,7 @@ export async function cancelOrder(userId: string, orderIdOrNumber: string, reaso
       },
     });
     return formatOrder(updated);
-  });
+  }, { maxWait: 10_000, timeout: 25_000 });
 }
 
 export async function getUsualPreferences(userId: string) {
