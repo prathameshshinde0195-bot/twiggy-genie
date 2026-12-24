@@ -53,6 +53,24 @@ Twiggy Genie/
 
 ---
 
+## Screenshots (Playwright-Verified)
+
+| Desktop Landing (1440px) | Genie AI Chat + Tool Trace + Live Cart |
+|---|---|
+| ![Landing Desktop](docs/screenshots/01-landing-desktop.png) | ![Genie Chat](docs/screenshots/02-genie-chat.png) |
+
+| Restaurant Discovery (Real Food Photography) | Prompt-Injection Sanitized `R007` + Safety Blocking |
+|---|---|
+| ![Restaurants](docs/screenshots/03-restaurants.png) | ![R007 Menu](docs/screenshots/04-restaurant-r007-menu.png) |
+
+| Tablet (768px) | Mobile (390px) |
+|---|---|
+| ![Tablet](docs/screenshots/06-landing-tablet.png) | ![Mobile](docs/screenshots/05-landing-mobile.png) |
+
+See [RUNNING_GUIDE.md](RUNNING_GUIDE.md) for full local setup, testing, and troubleshooting instructions.
+
+---
+
 ## Local Setup & Quickstart
 
 ### Prerequisites

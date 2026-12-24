@@ -4,7 +4,8 @@ import React, { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft, Clock, Star, ShieldAlert, Lock, ShoppingBag } from 'lucide-react';
-import { apiFetch, getCuisineVisual, formatInr } from '@/lib/api';
+import { apiFetch, formatInr } from '@/lib/api';
+import { FALLBACK_FOOD_IMAGE, getRestaurantImage } from '@/lib/images';
 import { useAuth } from '@/lib/auth-context';
 import { DishCard } from '@/components/DishCard';
 import type { DishItem } from '@/lib/types';
@@ -59,7 +60,7 @@ export default function RestaurantDetailPage() {
   if (error) return <div className="mx-auto max-w-4xl px-4 py-12 text-red-600">{error}</div>;
   if (!data) return <div className="mx-auto max-w-4xl px-4 py-12 text-sm text-stone-500">Loading menu…</div>;
 
-  const visual = getCuisineVisual(data.cuisine);
+  const bannerImg = getRestaurantImage(data.id, data.cuisine);
   const dishes: DishItem[] = (data.dishes ?? []).filter((d: DishItem) => {
     if (!showUnsafe && !d.safe) return false;
     if (search && !d.name.toLowerCase().includes(search.toLowerCase())) return false;
@@ -74,27 +75,35 @@ export default function RestaurantDetailPage() {
         <ArrowLeft className="h-3.5 w-3.5" /> Back to Restaurants
       </Link>
 
-      <div className={`overflow-hidden rounded-3xl bg-gradient-to-r ${visual.gradient} p-6 text-white shadow-lg sm:p-8`}>
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+      <div className="relative overflow-hidden rounded-3xl bg-stone-900 text-white shadow-lg">
+        <img
+          src={bannerImg}
+          alt={data.name}
+          onError={(e) => {
+            (e.currentTarget as HTMLImageElement).src = FALLBACK_FOOD_IMAGE;
+          }}
+          className="absolute inset-0 h-full w-full object-cover opacity-50"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-stone-950/90 via-stone-950/65 to-stone-950/25" />
+        <div className="relative flex flex-col justify-between gap-4 p-6 sm:flex-row sm:items-end sm:p-10">
           <div>
             <div className="flex items-center gap-2 text-xs font-semibold text-white/90">
-              <span className="rounded-full bg-black/25 px-2.5 py-0.5">{data.id}</span>
+              <span className="rounded-full bg-orange-500/80 px-2.5 py-0.5 font-mono">{data.id}</span>
               <span>{data.cuisine}</span>
               <span>· {data.city}</span>
             </div>
-            <h1 className="mt-2 text-3xl font-extrabold">{data.name}</h1>
-            <p className="mt-2 max-w-2xl text-sm text-white/90">{data.description}</p>
+            <h1 className="mt-2 text-3xl font-extrabold sm:text-4xl">{data.name}</h1>
+            <p className="mt-2 max-w-2xl text-sm text-stone-200">{data.description}</p>
             <div className="mt-4 flex flex-wrap gap-3 text-xs font-semibold">
-              <span className="flex items-center gap-1 rounded-full bg-white/20 px-3 py-1">
-                <Star className="h-3.5 w-3.5 fill-amber-300 text-amber-300" /> {data.rating.toFixed(1)}
+              <span className="flex items-center gap-1 rounded-full bg-white/15 px-3 py-1 backdrop-blur-sm">
+                <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" /> {data.rating.toFixed(1)}
               </span>
-              <span className="flex items-center gap-1 rounded-full bg-white/20 px-3 py-1">
-                <Clock className="h-3.5 w-3.5" /> ETA ~{data.eta.etaMinutes}m ({data.eta.distanceKm} km)
+              <span className="flex items-center gap-1 rounded-full bg-white/15 px-3 py-1 backdrop-blur-sm">
+                <Clock className="h-3.5 w-3.5 text-orange-300" /> ETA ~{data.eta.etaMinutes}m ({data.eta.distanceKm} km)
               </span>
-              <span className="rounded-full bg-white/20 px-3 py-1">Hours: {data.openHours}</span>
+              <span className="rounded-full bg-white/15 px-3 py-1 backdrop-blur-sm">Hours: {data.openHours}</span>
             </div>
           </div>
-          <span className="text-7xl drop-shadow">{visual.emoji}</span>
         </div>
       </div>
 
