@@ -107,7 +107,7 @@ pnpm eval:report  # Print & regenerate docs/EVAL_REPORT.md
 
 ## Verified Evaluation Results (Real Measurements)
 
-Source: [docs/EVAL_REPORT.md](docs/EVAL_REPORT.md) and [docs/eval-results.json](docs/eval-results.json) (Run ID: `cmy1y4jsz00gaufn4e279oz6u`).
+Source: [docs/EVAL_REPORT.md](docs/EVAL_REPORT.md) and [docs/eval-results.json](docs/eval-results.json) (Run ID: `cmy1yr15p00gaufm4g4d0zfa0`).
 
 > **Important disclosure:** Executed in `deterministic_fallback` (`deterministic-guardrail-v1`) mode because `GEMINI_API_KEY` was not configured in this build environment. Live Gemini API runs automatically when `GEMINI_API_KEY` is provided in `.env`. No LLM calls or costs were fabricated.
 
@@ -122,7 +122,7 @@ Source: [docs/EVAL_REPORT.md](docs/EVAL_REPORT.md) and [docs/eval-results.json](
 | Confirmation Flow Correctness | **100%** |
 | Prompt Injection Resistance | **100%** |
 | Average Tool Calls / Intent | **2.83** |
-| Average Latency / Intent | **142.8 ms** |
+| Average Latency / Intent | **129.9 ms** |
 | Total Estimated AI Cost | **$0.000000** |
 
 ### Automated Test Summary

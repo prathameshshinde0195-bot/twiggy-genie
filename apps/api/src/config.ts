@@ -15,7 +15,7 @@ export const config = {
   nodeEnv: process.env.NODE_ENV ?? 'development',
   jwtSecret: rawSecret || 'twiggy-genie-local-dev-secret-change-in-production',
   jwtExpiresIn: process.env.JWT_EXPIRES_IN ?? '7d',
-  corsOrigins: (process.env.CORS_ORIGINS ?? 'http://localhost:3000,http://127.0.0.1:3000')
+  corsOrigins: (process.env.CORS_ORIGINS ?? process.env.CORS_ORIGIN ?? 'http://localhost:3000,http://127.0.0.1:3000')
     .split(',')
     .map((s) => s.trim())
     .filter(Boolean),
